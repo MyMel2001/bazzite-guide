@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bazzite: The Gamer's Guide for Windows Converts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0d0d1a; color: #e0e0f0; }
+        .card { background-color: #1a1a2e; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .btn-primary { background-color: #7b00ff; transition: all 0.2s; }
+        .btn-primary:hover { background-color: #5d00cc; transform: translateY(-1px); }
+        .section-header { border-bottom: 2px solid #7b00ff; padding-bottom: 0.5rem; }
+        /* Style for the 'nerdy' focus on stability */
+        .immutable-badge { background-color: #4b0082; color: #e0e0f0; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 600; font-size: 0.875rem; }
+    </style>
+</head>
+<body class="p-4 sm:p-8 min-h-screen flex items-center justify-center">
+
+    <div class="max-w-4xl w-full">
+        <header class="text-center mb-8">
+            <h1 class="text-5xl font-extrabold text-[#7b00ff] mb-2">Bazzite OS</h1>
+            <h2 class="text-2xl text-gray-300">The Windows Gamer's Low-Tinker, High-Performance Guide</h2>
+        </header>
+
+        <!-- Landing Page Summary Card -->
+        <div id="summary-card" class="card p-6 sm:p-10 mb-8 transition-all duration-500">
+            <h3 class="text-3xl font-bold mb-4">Your Gaming OS, Unbreakable.</h3>
+            <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                Bazzite is an immutable, Fedora-based operating system designed to give you a Steam Deck-like experience on any PC. 
+                As a former Windows gamer and dabbling coder, this is your perfect landing spot. You get the latest gaming features (Proton, Lutris, HDR/VRR) 
+                pre-configured, and the core OS stays rock-solid, meaning **no broken updates or system files** getting in the way of your next raid. 
+            </p>
+            <div class="flex items-center space-x-2 mb-6">
+                <span class="immutable-badge">Gaming Focus: ★★★★★</span>
+                <span class="immutable-badge">Tinker Factor: Low</span>
+                <span class="immutable-badge">Coding Safe: Yes (via Distrobox)</span>
+            </div>
+            
+            <button id="show-guide-btn" 
+                    class="btn-primary w-full sm:w-auto px-8 py-3 text-xl font-bold rounded-full shadow-lg hover:shadow-[#7b00ff]/50"
+                    onclick="toggleGuide()">
+                Read the Full Conversion Guide
+            </button>
+        </div>
+
+        <!-- Full Guide Content (Initially Hidden) -->
+        <div id="full-guide" class="card p-6 sm:p-10 opacity-0 h-0 overflow-hidden transition-all duration-500">
+            <h3 class="text-4xl font-extrabold section-header mb-6">Bazzite: From Windows Convert to Linux Gamer</h3>
+
+            <!-- 1. Why Bazzite (The Immutable Advantage) -->
+            <section class="mb-8">
+                <h4 class="text-2xl font-bold text-[#b880ff] mb-3">1. Embracing Immutability: Stability is the Core</h4>
+                <p class="text-gray-400 mb-4">
+                    The core Bazzite OS is immutable, meaning its base system files are read-only. This is the **single biggest difference** from Windows or traditional Linux distros, and it's the reason you'll love it.
+                </p>
+                <ul class="list-disc list-inside space-y-2 ml-4 text-gray-300">
+                    <li>**No Broken Updates:** Updates are downloaded and applied as a complete new image. If it fails, you instantly roll back to the last working version. No more Windows-style update roulette.</li>
+                    <li>**Everything is an App:** For GUI software (browsers, office suites, Discord), you use **Flatpak** (the Linux equivalent of the Microsoft Store). Flatpaks are self-contained and cannot affect your core OS.</li>
+                    <li>**Low Maintenance:** Maintenance is pushed "upstream" to the Bazzite developers. You just game and update when prompted.</li>
+                </ul>
+            </section>
+
+            <!-- 2. The Gaming-First Experience -->
+            <section class="mb-8">
+                <h4 class="text-2xl font-bold text-[#b880ff] mb-3">2. Gaming First: Out-of-the-Box Excellence</h4>
+                <p class="text-gray-400 mb-4">
+                    Bazzite is essentially SteamOS for your desktop/laptop. It comes pre-tweaked and ready for the best gaming performance.
+                </p>
+                <ul class="list-disc list-inside space-y-2 ml-4 text-gray-300">
+                    <li>**Pre-Installed Launchers:** Steam and Lutris (for Epic Games, GOG, etc.) are ready to go.</li>
+                    <li>**Proton & Wine:** All the necessary compatibility layers are managed for you. For most games, you just click "Install" and "Play," just like on Windows.</li>
+                    <li>**HDR/VRR Support:** These essential modern display features are often easier to configure and more stable in Bazzite than in a stock Linux install.</li>
+                    <li>**Gaming Mode:** It offers an optional Steam Deck-style controller-friendly UI (Steam Gaming Mode), perfect for HTPC or couch gaming.</li>
+                </ul>
+            </section>
+
+            <!-- 3. The Developer Sandbox (Distrobox) -->
+            <section class="mb-8">
+                <h4 class="text-2xl font-bold text-[#b880ff] mb-3">3. The Developer Sandbox: Coding Without the Risk</h4>
+                <p class="text-gray-400 mb-4">
+                    Since you want to dabble in code *without* the risk of breaking your stable gaming system, Bazzite provides a built-in solution: **Distrobox**.
+                </p>
+                
+                <h5 class="text-xl font-semibold mt-4 mb-2">How Distrobox Works for Nerdy Converts:</h5>
+                <ol class="list-decimal list-inside space-y-2 ml-4 text-gray-300">
+                    <li>**Create a Container:** You use Distrobox to launch a separate, fully mutable Linux environment (a container, like a super-lightweight VM). This container can be any distro, like Ubuntu or Arch, perfect for installing dev tools.</li>
+                    <li>**Install Tools Safely:** Install all your coding tools (`.NET SDK`, Node, VS Code, complex dependencies) **inside the container**. If you mess up the container, you delete it and create a new one—your gaming OS is untouched.</li>
+                    <li>**Seamless Integration:** Applications installed inside Distrobox (like VS Code or your compiled code) can be launched directly from the Bazzite desktop menu, making them feel native.</li>
+                </ol>
+
+                <div class="p-4 mt-6 bg-purple-900/30 rounded-lg">
+                    <p class="font-bold text-lg text-yellow-300">Your Workflow Shift:</p>
+                    <p class="text-sm text-gray-300">Instead of: `sudo apt install <dependency>`, you'll use: `distrobox enter <my-dev-box>` then `sudo dnf/apt/pacman install <dependency>`.</p>
+                </div>
+            </section>
+
+             <!-- 4. Next Steps -->
+            <section>
+                <h4 class="text-2xl font-bold text-[#b880ff] mb-3">4. Next Steps: Installation and Dual-Booting</h4>
+                <p class="text-gray-400 mb-4">
+                    For the installation, be sure to download the correct image for your hardware (e.g., Desktop vs. Handheld, GNOME vs. KDE desktop environments). Dual-booting with Windows is officially supported and there are even scripts to quickly switch between Bazzite and Windows without entering the BIOS, making the transition painless.
+                </p>
+            </section>
+
+            <button class="btn-primary w-full px-8 py-3 mt-6 text-xl font-bold rounded-full shadow-lg hover:shadow-[#7b00ff]/50"
+                    onclick="toggleGuide()">
+                Minimize Guide
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Function to toggle the visibility of the full guide
+        function toggleGuide() {
+            const fullGuide = document.getElementById('full-guide');
+            const summaryCard = document.getElementById('summary-card');
+            const isHidden = fullGuide.classList.contains('h-0');
+
+            if (isHidden) {
+                // Show the guide
+                fullGuide.classList.remove('h-0', 'opacity-0');
+                fullGuide.classList.add('h-auto', 'opacity-100');
+                summaryCard.style.display = 'none'; // Hide summary card
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                // Hide the guide
+                fullGuide.classList.remove('h-auto', 'opacity-100');
+                fullGuide.classList.add('h-0', 'opacity-0');
+                summaryCard.style.display = 'block'; // Show summary card
+            }
+        }
+    </script>
+</body>
+</html>
